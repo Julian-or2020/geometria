@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Aventura Geométrica - Aprende Áreas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🎯 Aventura Geométrica</h1>
+            <p>¡Aprende las áreas de figuras planas de forma divertida!</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value" id="score">0</span>
+                <span>Puntos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="level">1</span>
+                <span>Nivel</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="streak">0</span>
+                <span>Racha</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="attempts">0</span>
+                <span>Intentos</span>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="level-indicator">
+            <div class="level-badge" id="levelBadge">Nivel 1 - Principiante</div>
+        </div>
+
+        <div class="game-area">
+            <div class="figure-display">
+                <h3>Figura Actual</h3>
+                <div class="figure-canvas" id="figureCanvas">
+                    <!-- Las figuras se dibujarán aquí -->
+                </div>
+                <div class="figure-info" id="figureInfo">
+                    <h4 id="figureName">Haz clic en "Nueva Figura" para comenzar</h4>
+                    <div class="formula" id="figureFormula"></div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <h3>Panel de Control</h3>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="generateNewFigure()">🎲 Nueva Figura</button>
+                    <button class="btn btn-warning" onclick="showHint()">💡 Pista</button>
+                </div>
+
+                <div id="inputSection" style="display: none;">
+                    <div id="dimensionInputs"></div>
+                    
+                    <div class="input-group">
+                        <label for="areaInput">Tu respuesta (área):</label>
+                        <input type="number" id="areaInput" placeholder="Ingresa el área calculada" step="0.01">
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="checkAnswer()">✅ Verificar Respuesta</button>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
